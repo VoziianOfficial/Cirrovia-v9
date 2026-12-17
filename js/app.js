@@ -1,18 +1,19 @@
-const c=window.CONFIG, page=document.body.dataset.page, home=page==='index'
+const c={...window.CONFIG,email:String(window.CONFIG.email||'').trim(),form:{...window.CONFIG.form,options:window.CONFIG.form.options.map(option=>String(option).trim())}}, page=document.body.dataset.page, home=page==='index'
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const nav=c.links, services=Object.keys(c.services), paths=Object.values(c.services)
-const serviceIndex=paths.indexOf(page+'.html'), legalTitle=Object.keys(c.legal).find(k=>c.legal[k]===page+'.html')
+const navigation=Object.entries(c.links), nav=Object.fromEntries(['Home','About','Services','Reviews','Pricing','Contact'].map((key,i)=>[key,navigation[i][1]])), services=Object.keys(c.services), paths=Object.values(c.services)
+const serviceIndex=['google-ads','meta-ads','analytics'].indexOf(page), legalIndex=['privacy','terms','cookies'].indexOf(page), legalTitle=Object.keys(c.legal)[legalIndex]
+const legalPaths=Object.values(c.legal)
 const arrow='<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
 const dots='<i class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></i>'
-const img=(file,alt='')=>`<img src="img/${file.includes('.')?file:file+'.webp'}" alt="${alt}">`
-const brand=`<a href="${nav.Home}" class="brand"><img src="${c.logo}" alt="">${esc(c.name)}</a>`
-const links=o=>Object.entries(o).map(([label,url])=>`<a href="${url}">${esc(label)}</a>`).join('')
-const button=(url,label,cls='')=>`<a class="btn ${cls}" href="${url}">${label}${cls?'':arrow}</a>`
-const header=`<header><div class="wrap bar">${brand}<nav id="menu">${Object.entries(nav).map(([k,v])=>k==='Services'?`<div class="drop"><a href="${v}">Services</a><div>${links(c.services)}</div></div>`:`<a href="${v}">${k}</a>`).join('')}<div class="mobile-art"><div class="flySearch">${img('300221')}${dots}<svg viewBox="0 0 24 24" fill="none" stroke="#146ef3" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></div><div class="flyChart"><i></i><i></i><i></i><i></i></div></div></nav>${button(nav.Contact,'Get in touch')}<button class="burger" aria-controls="menu" aria-label="Toggle menu" aria-expanded="false"><i></i></button></div></header>`
-const footer=`<footer><div class="wrap"><div class="foot"><div>${brand}<p>${esc(c.footer)}</p><a href="mailto:${c.email}">${esc(c.email)}</a><p>${esc(c.address)}</p></div><div><strong>Agency</strong>${links(nav)}</div><div><strong>Services</strong>${links(c.services)}</div><div><strong>Legal</strong>${links(c.legal)}<button class="policy">Privacy settings</button></div></div><div class="fine">${dots}© ${new Date().getFullYear()} ${esc(c.name)}. ${esc(c.disclaimer)} <a href="https://www.flaticon.com/ru/icons">Icons by Flaticon</a></div></div></footer>
-<aside hidden>${dots}<span>Local preferences · <a href="${c.legal['Cookie Policy']}">Cookie policy</a></span><button>Got it</button></aside><div class="loader" aria-hidden="true"><div class="launch">${img("300221")}${dots}</div></div>`
-const hero=`<section class="wrap hero"><div class="intro"><div class="kicker">${dots}Digital marketing agency</div><h1>Google & Meta<br><em>Advertising</em></h1><p>Reach people on Google, Instagram and Facebook with campaigns built around your sales goals.</p><div class="actions">${button(nav.Contact,'Start a project')}${button(nav.Services,'Our services','outline')}</div></div><div class="world"><div class="planet">${img('world','A blue globe floating on clouds')}<canvas class="earth" tabindex="0" role="img" aria-label="Earth rotating above the clouds. Drag or use arrow keys to turn."></canvas><svg class="pin" viewBox="0 0 52 68" aria-hidden="true"><path fill="#cb3034" d="M26 68C20 52 2 44 2 26A24 24 0 0 1 50 26C50 44 32 52 26 68"/><path fill="#ff493e" d="M24 64C18 49 1 41 1 24A23 23 0 0 1 47 24C47 41 30 49 24 64"/><circle cx="24" cy="24" r="10" fill="white"/></svg><svg class="rings" viewBox="0 0 600 480" aria-hidden="true"><g transform="rotate(-16 300 230)" fill="none" stroke-linecap="round"><path d="M87 187C-44 210 0 314 302 314S644 210 512 184" stroke="#85caff" stroke-width="5"/><path d="M87 181C-44 204 0 308 302 308S644 204 512 178" stroke="white" stroke-width="9"/><circle cx="144" cy="295" r="13" fill="#f94143"/><circle cx="425" cy="300" r="11" fill="#13be73"/><circle cx="532" cy="269" r="12" fill="#ffbc08"/></g></svg><div class="bank"></div></div><a href="${paths[0]}" class="orbit g" aria-label="Google Ads">${img('300221')}</a><a href="${paths[1]}" class="orbit m" aria-label="Meta Ads">${img('meta.svg')}</a><a href="${paths[2]}" class="orbit report" aria-label="Analytics"><svg viewBox="0 0 86 55"><path stroke="#11b77c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M6 29L25 14L43 22L74 5M63 5H74V16"/><path d="M11 49v-9M30 49V29M49 49V35M68 49V24" fill="none" stroke="#3586ff" stroke-width="10" stroke-linecap="round"/></svg></a></div></section>`
+const img=(file,alt='')=>`<img src="img/${esc(file.includes('.')?file:file+'.webp')}" alt="${esc(alt)}">`
+const brand=`<a href="${esc(nav.Home)}" class="brand"><img src="${esc(c.logo)}" alt="">${esc(c.name)}</a>`
+const links=o=>Object.entries(o).map(([label,url])=>`<a href="${esc(url)}">${esc(label)}</a>`).join('')
+const button=(url,label,cls='')=>`<a class="btn ${cls}" href="${esc(url)}">${esc(label)}${cls?'':arrow}</a>`
+const header=`<header><div class="wrap bar">${brand}<nav id="menu">${navigation.map(([k,v],i)=>i===2?`<div class="drop"><a href="${esc(v)}">${esc(k)}</a><div>${links(c.services)}</div></div>`:`<a href="${esc(v)}">${esc(k)}</a>`).join('')}<div class="mobile-art"><div class="flySearch">${img('300221')}${dots}<svg viewBox="0 0 24 24" fill="none" stroke="#146ef3" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></div><div class="flyChart"><i></i><i></i><i></i><i></i></div></div></nav>${button(nav.Contact,'Get in touch')}<button class="burger" aria-controls="menu" aria-label="Toggle menu" aria-expanded="false"><i></i></button></div></header>`
+const footer=`<footer><div class="wrap"><div class="foot"><div>${brand}<p>${esc(c.footer)}</p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><p>${esc(c.address)}</p></div><div><strong>Agency</strong>${links(c.links)}</div><div><strong>Services</strong>${links(c.services)}</div><div><strong>Legal</strong>${links(c.legal)}</div></div><div class="fine">${dots}© ${new Date().getFullYear()} ${esc(c.name)}. ${esc(c.disclaimer)}</div></div></footer>
+<aside hidden>${dots}<span>Local preferences · <a href="${esc(legalPaths[2])}">Cookie policy</a></span><button>Got it</button></aside><div class="loader" aria-hidden="true"><div class="launch">${img("300221")}${dots}</div></div>`
+const hero=`<section class="wrap hero"><div class="intro"><div class="kicker">${dots}Digital marketing agency</div><h1>Google & Meta<br><em>Advertising</em></h1><p>Reach people on Google, Instagram and Facebook with campaigns built around your sales goals.</p><div class="actions">${button(nav.Contact,'Start a project')}${button(nav.Services,'Our services','outline')}</div></div><div class="world"><div class="planet">${img('world','A blue globe floating on clouds')}<canvas class="earth" tabindex="0" role="img" aria-label="Earth rotating above the clouds. Drag or use arrow keys to turn."></canvas><svg class="pin" viewBox="0 0 52 68" aria-hidden="true"><path fill="#cb3034" d="M26 68C20 52 2 44 2 26A24 24 0 0 1 50 26C50 44 32 52 26 68"/><path fill="#ff493e" d="M24 64C18 49 1 41 1 24A23 23 0 0 1 47 24C47 41 30 49 24 64"/><circle cx="24" cy="24" r="10" fill="white"/></svg><svg class="rings" viewBox="0 0 600 480" aria-hidden="true"><g transform="rotate(-16 300 230)" fill="none" stroke-linecap="round"><path d="M87 187C-44 210 0 314 302 314S644 210 512 184" stroke="#85caff" stroke-width="5"/><path d="M87 181C-44 204 0 308 302 308S644 204 512 178" stroke="white" stroke-width="9"/><circle cx="144" cy="295" r="13" fill="#f94143"/><circle cx="425" cy="300" r="11" fill="#13be73"/><circle cx="532" cy="269" r="12" fill="#ffbc08"/></g></svg><div class="bank"></div></div><a href="${esc(paths[0])}" class="orbit g" aria-label="Google Ads">${img('300221')}</a><a href="${esc(paths[1])}" class="orbit m" aria-label="Meta Ads">${img('meta.svg')}</a><a href="${esc(paths[2])}" class="orbit report" aria-label="Analytics"><svg viewBox="0 0 86 55"><path stroke="#11b77c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M6 29L25 14L43 22L74 5M63 5H74V16"/><path d="M11 49v-9M30 49V29M49 49V35M68 49V24" fill="none" stroke="#3586ff" stroke-width="10" stroke-linecap="round"/></svg></a></div></section>`
 const platforms=[['ads.svg','Google Ads'],['2111463','Instagram'],['chart.svg','Google Analytics'],['1384060','YouTube'],['facebook.svg','Facebook'],['5968534','Gmail']]
 const strip=`<div class="wrap marquee"><div>${[0,1].map(n=>`<div aria-hidden="${!!n}">${platforms.map(([f,l])=>`<span>${img(f)}${l}</span>`).join('')}</div>`).join('')}</div></div>`
 const data=[
@@ -28,8 +29,8 @@ const data=[
 const section=(id,title,body,cls='')=>`<section id="${id}" class="block ${cls}"><div class="wrap"><h2>${title}</h2>${body}</div></section>`
 const grid=items=>`<div class="grid">${items.join('')}</div>`
 const accordion=rows=>`<div class="faq">${rows.map(([q,a])=>`<details><summary>${q}<i></i></summary><p>${a}</p></details>`).join('')}</div>`
-const cards=section('services','Our advertising <em>services</em>',grid(services.map((s,i)=>`<a class="card service" href="${paths[i]}"><div class="serviceArt"><img decoding="async" width="480" height="480" src="img/service${i}.webp" alt=""></div><h3>${s}</h3><p>${data[i][0]}</p><b>Explore service ${arrow}</b></a>`)))
-const photo=(i,alt)=>`<div class="photo"><img loading="lazy" src="img/photo${i}.webp" alt="${alt}"></div>`
+const cards=section('services','Our advertising <em>services</em>',grid(services.map((s,i)=>`<a class="card service" href="${esc(paths[i])}"><div class="serviceArt"><img decoding="async" width="480" height="480" src="img/service${i}.webp" alt=""></div><h3>${esc(s)}</h3><p>${data[i][0]}</p><b>Explore service ${arrow}</b></a>`)))
+const photo=(i,alt)=>`<div class="photo"><img loading="lazy" src="img/photo${i}.webp" alt="${esc(alt)}"></div>`
 const about=`<section class="block sky" id="about"><div class="wrap split"><div class="flight"><div class="photo"><img loading="lazy" width="1100" height="733" decoding="async" src="img/studio.webp" alt="Illustration of analysts reviewing Google campaign data"></div><span class="plane"><svg viewBox="0 0 80 74"><path d="M4 23 75 4 22 40Z" fill="#418aff"/><path d="M22 40 75 4 31 64Z" fill="#0b52c1"/><path d="M31 64 37 40 55 42Z" fill="#fabc10"/><path d="M34 40 75 4 59 70Z" fill="white" stroke="#92c8ff" stroke-width="2"/></svg></span></div><div><h2>About <em>${esc(c.name)}</em></h2><p>We bring media buyers, designers and analysts to the same table. Before writing an ad, we ask what a new customer is worth to you.</p><p>That number shapes the channel, the offer and the first test. Every review ends with a decision about where your next dollar goes.</p>${button(nav.Contact,'Talk to us','outline')}</div></div></section>`
 
 const campaign=[
@@ -60,18 +61,18 @@ const campaign=[
 ][serviceIndex]
 const compare=section('results','Before <em>&</em> after',`<div class="comparison card"><div><h3>${img(campaign?.logo||'ads.svg')} ${campaign?.label||'Google Search'}</h3><p>${campaign?.summary||'Same $1,200 spend. Compare a broad campaign with one focused on local delivery searches.'}</p><div class="switch"><button aria-pressed="false">Before</button><button aria-pressed="true">After</button></div><small>Illustrative month · Rings show the share of each scale</small></div><div class="metrics" aria-live="polite"></div></div>`,'sky')
 const reviews=section('reviews','Client <em>reviews</em>',`<div class="slider"><button aria-label="Previous review">${arrow}</button><div class="quote card" aria-live="off"></div><button aria-label="Next review">${arrow}</button></div><div class="pages"></div>`)
-const pricing=section('pricing','Monthly <em>pricing</em>',grid(c.plans.map(([name,price,desc,...features],i)=>`<article class="card plan"><div class="planTop"><h3>${name}</h3><img alt="" width="80" height="80" loading="lazy" src="img/plan${i}.webp"></div><p>${desc}</p><strong>$${price.toLocaleString('en-US')}</strong><span class="monthly">/ month</span><ul>${features.map(f=>'<li>'+f+'</li>').join('')}</ul>${button(nav.Contact,'Choose '+name,i===1?'':'outline')}</article>`))+'<small>USD per month. Advertising spend is billed separately by each platform.</small>','sky')
+const pricing=section('pricing','Monthly <em>pricing</em>',grid(c.plans.map(([name,price,desc,...features],i)=>`<article class="card plan"><div class="planTop"><h3>${esc(name)}</h3><img alt="" width="80" height="80" loading="lazy" src="img/plan${i%3}.webp"></div><p>${esc(desc)}</p><strong>${typeof price==='number'?'$'+price.toLocaleString('en-US'):esc(price)}</strong><span class="monthly">/ month</span><ul>${features.map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>${button(nav.Contact,'Choose '+name,i===1?'':'outline')}</article>`))+'<small>USD per month. Advertising spend is billed separately by each platform.</small>','sky')
 const questions=accordion([
 ['Which platform should I start with?','Google Search works well when people already look for your product. Meta is a useful starting point for a visual offer people discover while browsing.'],
 ['Do I keep my accounts?','Yes. You keep ownership of your ad accounts and grant access to the people working on your campaign.'],
 ['What do you need to get started?','Share your website, target markets, monthly media budget and one business goal. We will confirm tracking and creative needs in the proposal.'],
 ['How will I know what changed?','Each review compares spending and conversions with the agreed baseline and explains the next test.'],
-['Can we work on a single project?','Yes. Select General inquiry and describe your launch, audit or creative brief.']])
-const contact=section('contact',esc(c.collaboration.title),`<div class="contact"><div><p>${esc(c.collaboration.text)}</p><a href="mailto:${c.email}">${esc(c.email)}</a></div>
-<form class="card" action="${c.form.endpoint}" method="post"><div class="formTitle">${dots}<h3>Start a conversation</h3></div><div class="fields"><label>Name<input name="name" required maxlength="100" autocomplete="name" placeholder="Your name" pattern=".*\\S.*"></label><label>Email<input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@company.com"></label></div>
-<input hidden tabindex="-1" name="website" autocomplete="off"><label>Interested in<span class="select"><select name="service" required><option value="" disabled selected>Select a service</option>${c.form.options.map(k=>'<option>'+esc(k)+'</option>').join('')}</select></span></label>
+['Can we work on a single project?','Yes. Select '+esc(c.form.options[c.form.options.length-1]||'a service')+' and describe your launch, audit or creative brief.']])
+const contact=section('contact',esc(c.collaboration.title),`<div class="contact"><div><p>${esc(c.collaboration.text)}</p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>
+<form class="card" action="${esc(c.form.endpoint)}" method="post"><div class="formTitle">${dots}<h3>Start a conversation</h3></div><div class="fields"><label>Name<input name="name" required maxlength="100" autocomplete="name" placeholder="Your name" pattern=".*\\S.*"></label><label>Email<input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@company.com"></label></div>
+<input hidden tabindex="-1" name="website" autocomplete="off"><label>Interested in<span class="select"><select name="service" required><option value="" disabled selected>Select a service</option>${c.form.options.map(k=>'<option value="'+esc(k)+'">'+esc(k)+'</option>').join('')}</select></span></label>
 <label>Message<textarea name="message" maxlength="3000" rows="2" required placeholder="What would you like to achieve?"></textarea></label>
-<label class="consent"><input type="checkbox" name="consent" value="yes" required><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg><span>I agree to the <a href="${c.legal['Privacy Policy']}">Privacy Policy</a>.</span></label>
+<label class="consent"><input type="checkbox" name="consent" value="yes" required><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg><span>I agree to the <a href="${esc(legalPaths[0])}">Privacy Policy</a>.</span></label>
 <button class="btn">${esc(c.form.button)} ${arrow}</button><div role="status"></div></form></div>`,'sky')
 const models=[
  [['Monthly spend',200,10000,100,1500,'$'],['Cost per click',1,20,.5,2.5,'$'],'Estimated clicks',(a,b)=>Math.floor(a/b)],
@@ -139,9 +140,9 @@ const growth=section('growth','Campaign <em>growth</em>',`
 <div class="trendStats">${trends.map(([ic,label],i)=>`<button aria-pressed="${!i}">${icon(ic)}<span>${label}<strong></strong></span><small></small></button>`).join('')}</div>
 </div><p class="trendNote">Each card shows April’s total and the change since January.</p>`,'sky')
 const library=[
- ['Where should I run my first ad?','Start with Google Search if customers already look for your product. For a product that needs a visual demo, test a short video on Instagram or YouTube.','Google Ads',paths[0],'Meta Ads',paths[1],'platform channel start advertising facebook'],
+ ['Where should I run my first ad?','Start with Google Search if customers already look for your product. For a product that needs a visual demo, test a short video on Instagram or YouTube.',services[0],paths[0],services[1],paths[1],'platform channel start advertising facebook'],
  ['How much should I budget?','Multiply your target number of orders by what you can afford to spend on each sale. For 20 orders at $25 each, plan for $500 in media spend. Agency fees are separate.','Monthly pricing','#pricing','Click calculator',paths[0]+'#estimate','price fees costs plans money spend payment'],
- ['How do I track a purchase?','Set up a purchase event with a unique order ID, value and currency. Place a test order and check that it appears only once in your report.','Analytics',paths[2],'Sample report','#growth','tracking conversion ga4 sales data duplicate revenue'],
+ ['How do I track a purchase?','Set up a purchase event with a unique order ID, value and currency. Place a test order and check that it appears only once in your report.',services[2],paths[2],'Sample report','#growth','tracking conversion ga4 sales data duplicate revenue'],
  ['Can I reach local customers?','Keep your Google Business Profile current and set a service area in Google Ads. Check which search terms bring people to the store.','Local discovery','#local','Campaigns','#explore','nearby maps business shop location'],
  ['What should a video ad show?','Open with the problem, show the product solving it and end with one clear action. Try two openings with the same offer.','Storyboard','#reel','Creative tests',paths[1]+'#brief','creative seconds clips reels short content'],
  ['How do I start a project?','Send your website, goal, target market and monthly budget. We’ll use those details to prepare a proposal.','Contact us','#contact','Services','#services','collaborate proposal agency cooperation contact email']
@@ -153,7 +154,7 @@ const help=section('answers','Ad <em>answers</em>',`
 <div class="answersList" aria-live="polite"></div></div></div>`)
 
 const toolsRow=[['search','Search ads','Match real queries to the right landing page.',paths[0]+'#estimate'],['shop','Local discovery','Help nearby customers find your business.',nav.Home+'#local'],['play','Short video','Plan a story for YouTube or Instagram.','#reel'],['track','Event tracking','See which visits lead to paid orders.',paths[2]+'#brief']]
-const toolkit=`<div class="wrap shortcuts">${toolsRow.map(([ic,k,v,url])=>`<a href="${url}">${icon(ic)}<div><b>${k}</b><p>${v}</p><strong>Explore ${arrow}</strong></div></a>`).join('')}</div>`
+const toolkit=`<div class="wrap shortcuts">${toolsRow.map(([ic,k,v,url])=>`<a href="${esc(url)}">${icon(ic)}<div><b>${k}</b><p>${v}</p><strong>Explore ${arrow}</strong></div></a>`).join('')}</div>`
 const articles=[
  ['Search intent','From keywords to orders',paths[0]],
  ['Video launch','A 15-second storyboard','#reel'],
@@ -164,7 +165,7 @@ const articles=[
 ]
 const gallery=section('explore','Campaign <em>explorer</em>',`
 <div class="lane">${[['search','Discovery'],['pin','Local reach'],['play','Video'],['heart','Social'],['track','Measurement']].map(([ic,k],i)=>`<button data-index="${[0,2,1,3,5][i]}">${icon(ic)}${k}</button>`).join('')}</div>
-<div class="stories">${articles.map(([title,sub,url],i)=>`<a draggable="false" href="${url}"><img draggable="false" loading="eager" decoding="async" fetchpriority="low" width="621" height="412" src="img/story${i}.webp" alt=""><div><h3>${title}</h3><span>${sub}</span></div></a>`).join('')}</div>
+<div class="stories">${articles.map(([title,sub,url],i)=>`<a draggable="false" href="${esc(url)}"><img draggable="false" loading="eager" decoding="async" fetchpriority="low" width="621" height="412" src="img/story${i}.webp" alt=""><div><h3>${title}</h3><span>${sub}</span></div></a>`).join('')}</div>
 `,'sky')
 const milestones=[
  ['folder','Build your profile','Collect business details, opening hours and a clear photo of the entrance.'],
@@ -185,13 +186,13 @@ const conversion=`<section class="block" id="conversion"><div class="wrap conver
 <div class="stairs">
 <svg class="runway" viewBox="0 0 500 450" aria-hidden="true"><path fill="#f3d9a8" d="M44 369 386 47 421 63 108 433Z"/><path d="M68 398 406 54" stroke="#fff1d2" stroke-width="5"/><path class="spark" d="M68 398 406 54" stroke="white" stroke-width="8" stroke-linecap="round" stroke-dasharray="35 500"/></svg>
 ${route.map(([ic,k],i)=>`<button style="--step:${i}" aria-pressed="${!i}"><svg viewBox="0 0 48 48" aria-hidden="true">${stepArt[i]}</svg>${i===3?'Growth':k}</button>`).join('')}
-<a class="bullseye" aria-label="Discuss your campaign" href="${nav.Contact}"><svg viewBox="0 0 140 164"><circle cx="64" cy="65" r="61" fill="#3889de"/><circle cx="64" cy="65" r="48" fill="#fff"/><circle cx="64" cy="65" r="35" fill="#ee493e"/><circle cx="64" cy="65" r="19" fill="#ffbf23"/><path fill="#fff" opacity=".53" d="m64 65-48 54 34 12Z"/><path class="cursor" fill="#10233f" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M64 65l55 49-21 2 14 29-15 7-14-29-14 16Z"/></svg></a>
+<a class="bullseye" aria-label="Discuss your campaign" href="${esc(nav.Contact)}"><svg viewBox="0 0 140 164"><circle cx="64" cy="65" r="61" fill="#3889de"/><circle cx="64" cy="65" r="48" fill="#fff"/><circle cx="64" cy="65" r="35" fill="#ee493e"/><circle cx="64" cy="65" r="19" fill="#ffbf23"/><path fill="#fff" opacity=".53" d="m64 65-48 54 34 12Z"/><path class="cursor" fill="#10233f" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M64 65l55 49-21 2 14 29-15 7-14-29-14 16Z"/></svg></a>
 </div></div></section>`
 
 function detail(i){
  const [lead,title,example,steps]=data[i]
- const headlines=['Google Ads','Meta Ads','Analytics'],words=['for sales','for brands','that fits']
- return `<section class="hero wrap channel"><div class="intro"><div class="kicker">${dots} ${esc(c.name)} services</div><h1>${headlines[i]}<br><em>${words[i]}</em></h1><p>${lead}</p><div class="actions">${button(nav.Contact,'Start a project')}${button(i?'#brief':'#estimate','See how','outline')}</div></div><div class="channelArt">${img('hero'+i,services[i])}<div class="bank"></div><span>${icon(['search','heart','track'][i])}</span><span>${icon(['pin','play','bag'][i])}</span></div></section>
+ const headlines=services,words=['for sales','for brands','that fits']
+ return `<section class="hero wrap channel"><div class="intro"><div class="kicker">${dots} ${esc(c.name)} services</div><h1>${esc(headlines[i])}<br><em>${words[i]}</em></h1><p>${lead}</p><div class="actions">${button(nav.Contact,'Start a project')}${button(i?'#brief':'#estimate','See how','outline')}</div></div><div class="channelArt">${img('hero'+i,services[i])}<div class="bank"></div><span>${icon(['search','heart','track'][i])}</span><span>${icon(['pin','play','bag'][i])}</span></div></section>
 `+toolkit+(i?`<section class="block sky" id="brief"><div class="wrap split"><div><h2>${title}</h2><p>${example}</p>${photo(i+4,services[i]+' example')}</div>${accordion(steps)}</div></section>`:'')+reel+conversion+compare+growth+calculator(i)
 }
 
@@ -223,10 +224,10 @@ function legal(){
  cookies:[
  ['How this site works','The agency pages use a browser preference to remember that you acknowledged the privacy notice. The site code uses local storage for this preference. Unlike a cookie, that entry is not automatically sent with each web request.'],
  ['What gets saved','The notice key is cirrovia-notice. Its value is 1 after you choose Got it. It contains no name, email address, campaign data or advertising identifier. It is specific to the browser and site address you use.'],
- ['How long it lasts','The preference has no automatic expiry. It remains until you reset the notice, clear site data or use a browser setting that deletes local data. Other devices and private windows may display the notice again.'],
+ ['How long it lasts','The preference has no automatic expiry. It remains until you clear site data or use a browser setting that deletes local data. Other devices and private windows may display the notice again.'],
  ['Advertising tools','The agency pages do not load Google Analytics, Google Ads remarketing tags or the Meta Pixel. The charts and calculators run in your browser. The service names and icons are displayed to describe our work.'],
  ['Hosting and external links','The hosting provider may use its own security or sign-in cookies, especially on a private preview. External websites linked from these pages manage their own preferences. Their policies apply when you visit them.'],
- ['Manage preferences','Select Privacy settings below to show the notice again. You can also clear local site data in your browser. If storage is blocked, the site remains available and the notice may return when you open another page.']
+ ['Manage preferences','To show the notice again, clear local site data in your browser. If storage is blocked, the site remains available and the notice may return when you open another page.']
  ]}
  const lead={privacy:'How we handle the information you share when you start a conversation.',terms:'What to expect when you explore our services, compare plans or request a proposal.',cookies:'What this site remembers in your browser and how you can change it.'}
  rows.privacy.push(
@@ -242,9 +243,9 @@ function legal(){
  ['Temporary controls','The current review, globe angle, storyboard playback position and calculator values are held in page memory. They do not create an advertising profile or follow you to other websites.'],
  ['Shared computers','On a shared device, other people using the same browser profile can see the saved state. To remove it, clear local storage for this site in your browser settings. This does not erase any messages already sent by email.'])
  const titles=['privacy','terms','cookies']
- return `<section class="lawHero"><div class="wrap"><div><div class="kicker">${dots} ${esc(c.name)} · Legal</div><h1>${legalTitle}</h1><p>${lead[page]}</p></div><div class="seal">${badge(page)}${dots}</div></div></section>
- <div class="wrap lawLayout"><div class="lawNav"><div class="reading"><i></i></div><strong>Legal center</strong>${Object.entries(c.legal).map(([k,url],i)=>`<a href="${url}" ${titles[i]===page?'aria-current="page"':''}>${badge(titles[i])}<span>${k}</span></a>`).join('')}<div class="toc">${rows[page].map(([q],i)=>`<a href="#topic${i}">${q}</a>`).join('')}</div></div>
- <article class="lawText">${rows[page].map(([q,a],i)=>`<section id="topic${i}"><div class="lawIcon">${icon(['mail','folder','track','user','calendar','chat','search','play','bookmark','click'][i%10])}</div><h2>${q}</h2><p>${a}</p></section>`).join('')}${page==='cookies'?'<button class="btn reset">Privacy settings</button>':''}<div class="lawMail">${dots}<h2>Have a question?</h2><a href="mailto:${c.email}">${esc(c.email)}</a></div></article></div>`
+ return `<section class="lawHero"><div class="wrap"><div><div class="kicker">${dots} ${esc(c.name)} · Legal</div><h1>${esc(legalTitle)}</h1><p>${lead[page]}</p></div><div class="seal">${badge(page)}${dots}</div></div></section>
+ <div class="wrap lawLayout"><div class="lawNav"><div class="reading"><i></i></div><strong>Legal center</strong>${Object.entries(c.legal).map(([k,url],i)=>`<a href="${esc(url)}" ${titles[i]===page?'aria-current="page"':''}>${badge(titles[i])}<span>${esc(k)}</span></a>`).join('')}<div class="toc">${rows[page].map(([q],i)=>`<a href="#topic${i}">${q}</a>`).join('')}</div></div>
+ <article class="lawText">${rows[page].map(([q,a],i)=>`<section id="topic${i}"><div class="lawIcon">${icon(['mail','folder','track','user','calendar','chat','search','play','bookmark','click'][i%10])}</div><h2>${q}</h2><p>${a}</p></section>`).join('')}<div class="lawMail">${dots}<h2>Have a question?</h2><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div></article></div>`
 }
 
 const faq=section('questions','Common <em>questions</em>', '<div class="qaLayout">'+globeFAQ+questions+'</div>')
@@ -306,15 +307,12 @@ document.onclick=e=>{
  }
 }
 addEventListener('pageshow',()=>$('.loader').classList.remove('show'))
-function notice(reset=false){
+function notice(){
  try{
- if(reset)localStorage.removeItem('cirrovia-notice')
  $('aside').hidden=!!localStorage.getItem('cirrovia-notice')
  }catch{$('aside').hidden=false}
 }
 notice()
-$('.policy').onclick=()=>notice(true)
-if($('.reset'))$('.reset').onclick=()=>notice(true)
 $('aside button').onclick=()=>{$('aside').hidden=true;try{localStorage.setItem('cirrovia-notice','1')}catch{}}
 if(home){
  const info=[['We finally knew which searches led to bookings. That changed how we spent our Friday budget.','Local services · Google Ads'],['Seeing two edits side by side helped us understand why shoppers saved one ad and bought from the other.','Online retail · Meta Ads'],['Our weekly meeting used to start with three different sales totals. Now we start with the orders.','E-commerce · Analytics']]
@@ -357,7 +355,7 @@ if(home){
  caption.setAttribute('aria-label','Interested in — select a service')
  function choose(value){
  select.value=value
- caption.textContent=value||'Select a service'
+ caption.textContent=select.value||'Select a service'
  caption.setAttribute('aria-label','Interested in — '+caption.textContent)
  choice.open=false
  }
@@ -365,22 +363,24 @@ if(home){
  document.addEventListener('click',e=>{if(!choice.contains(e.target))choice.open=false})
  choice.onkeydown=e=>{if(e.key==='Escape'){choice.open=false;caption.focus()}}
  const submit=form.querySelector('button.btn')
- all('.plan a').forEach((a,i)=>a.onclick=()=>{form.elements.message.value='I’m interested in the '+c.plans[i][0]+' plan. '+form.elements.message.value.replace(/^I’m interested in the .*? plan\. /,'');choose('General inquiry')})
+ all('.plan a').forEach((a,i)=>a.onclick=()=>{form.elements.message.value='I’m interested in the '+c.plans[i][0]+' plan. '+form.elements.message.value.replace(/^I’m interested in the .*? plan\. /,'');choose(c.form.options[c.form.options.length-1]||'')})
  form.onsubmit=async e=>{
  e.preventDefault()
+ if(submit.disabled||!form.reportValidity())return
  const status=$('[role=status]')
  if(!select.value){choice.open=true;caption.focus();status.textContent='Please choose a service.';return}
  if(!form.elements.message.value.trim()){status.textContent='Please describe your project.';return}
  submit.disabled=true
  status.textContent='Sending…'
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000)
  try{
- if(c.email.endsWith('.example'))throw Error('demo')
- const response=await fetch(form.action,{method:'POST',body:new FormData(form),signal:AbortSignal.timeout(20000)})
- if(!response.ok||(await response.json()).ok!==true)throw Error()
+ const response=await fetch(form.action,{method:'POST',body:new FormData(form),signal:controller.signal,headers:{Accept:'application/json'},cache:'no-store'})
+ const result=await response.json()
+ if(!response.ok||result.ok!==true)throw Error(result.error||'delivery')
  status.textContent=c.form.success
  form.reset();choose('')
- }catch(err){status.textContent=err.message==='demo'?'Preview only. A company mailbox is required to send requests.':'Delivery could not be confirmed. Please contact us by email.'}
- finally{submit.disabled=false}
+ }catch(err){status.textContent=err.message==='configuration'?'The contact form is not available yet. Please contact us by email.':err.message==='validation'?'Please check your details and try again.':'Delivery could not be confirmed. Please contact us by email.'}
+ finally{clearTimeout(timeout);submit.disabled=false}
  }
 }
 if(location.hash)document.fonts.ready.then(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView())

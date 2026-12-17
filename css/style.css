@@ -5,7 +5,7 @@ body{background:white;color:var(--ink);font:500 17px/1.55 Onest,Arial,sans-serif
 html{scroll-padding-top:var(--head)}
 a,button,summary{color:inherit;text-decoration:none;cursor:pointer}
 a,button,img,.card,.photo,.dots i,svg,summary i{transition:.28s ease}
-a:hover,summary:hover,.policy:hover{color:var(--blue)}
+a:hover,summary:hover{color:var(--blue)}
 button,input,textarea,select{font:inherit;border:0;background:none;color:inherit;padding:0}
 button:disabled{opacity:.6;cursor:wait}
 img,svg{display:block;max-width:100%}
@@ -395,7 +395,6 @@ footer:after{top:0;left:auto;right:-28%;background-image:url(../img/cloud2.webp)
 .lawText section:target h2{color:var(--blue)}
 .lawMail{background:var(--soft);border-radius:24px;padding:32px;overflow-wrap:anywhere}
 .lawMail,.lawText .btn{margin-top:26px}
-.lawText .btn.reset{padding:0 24px}
 .lawMail h2{margin-top:20px}
 .lawMail a{color:var(--blue)}
 @media(max-width:1150px){
@@ -543,16 +542,21 @@ nav>a:after,.drop>a:after{display:none}
 
 .localGrid{grid-template-columns:40% 1fr;gap:10%;align-items:center;max-width:1160px;margin:auto}
 .localGrid>img{width:100%;height:auto;animation:float 7s infinite ease-in-out}
-.milestones{display:grid;gap:17px;margin-left:45px}
-.milestones button{position:relative;display:grid;text-align:left;grid-template-columns:55px 1fr;gap:4px 18px;padding:22px;border-radius:24px;background:white;border:1px solid #d6e5f5;box-shadow:var(--shadow)}
-.milestones button span{position:absolute;left:-80px;top:calc(50% - 22px);width:44px;height:44px;background:var(--ink);border-radius:50%;display:grid;place-items:center;color:white;font-weight:700}
-.milestones button:before,.milestones button:not(:last-child):after{position:absolute;content:'';width:42px;height:2px;left:-42px;background:#a2c7ee;top:50%;z-index:-1}
+.milestones{position:relative;isolation:isolate;display:grid;gap:17px;margin-left:45px}
+.milestones:before{content:'';position:absolute;inset:-28px -20px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 18%,#b5d8ff42,transparent 65%),radial-gradient(ellipse at 100% 85%,#bceaff38,transparent 60%);filter:blur(24px)}
+.milestones button{position:relative;display:grid;text-align:left;grid-template-columns:55px 1fr;gap:4px 18px;padding:22px;border-radius:28px;background-color:#f6faffb8;background-image:linear-gradient(135deg,#ffffff52,#ffffff14 48%,#c9e6ff0a);border:1px solid #cddff2ad;box-shadow:0 12px 32px #315f9510,0 3px 8px #315f9505,inset 0 1px 0 #fffffff2,inset 0 -1px 0 #ffffff66;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);transition:background-color .55s ease,color .4s ease,border-color .45s ease,box-shadow .55s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.milestones button span{position:absolute;left:-80px;top:calc(50% - 22px);width:44px;height:44px;background-color:#203a61;background-image:linear-gradient(145deg,#ffffff1f,#ffffff00 70%);border:1px solid #ffffff38;border-radius:50%;display:grid;place-items:center;color:white;font-weight:700;box-shadow:0 6px 16px #214e9514,inset 0 1px 0 #ffffff33;transition:background-color .55s ease,box-shadow .55s ease}
+.milestones button:before,.milestones button:not(:last-child):after{position:absolute;content:'';width:42px;height:2px;left:-42px;background:linear-gradient(90deg,#a2c7ee66,#a2c7eeaa);top:50%;z-index:-1}
 .milestones button:not(:last-child):after{width:2px;height:calc(100% + 24px);left:-59px}
-.milestones .symbol{grid-row:span 2;width:46px;height:46px;color:var(--blue)}
+.milestones .symbol{grid-row:span 2;width:46px;height:46px;color:var(--blue);transition:color .4s ease,filter .45s ease}
 .milestones strong{font-size:23px}
-.milestones small{font-size:15px;margin:0}
-.milestones [aria-pressed=true],.milestones [aria-pressed=true] span{background:var(--blue);color:white;box-shadow:0 9px 28px #176ef329}
+.milestones small{font-size:15px;margin:0;transition:color .4s ease}
+.milestones [aria-pressed=true]{background-color:#0c58d6f2;border-color:#96c5ffb3;color:white;box-shadow:0 16px 38px #176ef329,0 4px 12px #176ef310,inset 0 1px 0 #ffffff80,inset 0 -1px 0 #ffffff1f}
+.milestones [aria-pressed=true] span{background-color:var(--blue);box-shadow:0 6px 20px #176ef326,inset 0 1px 0 #ffffff66}
 .milestones [aria-pressed=true] :is(svg,small){color:white}
+.milestones [aria-pressed=true] .symbol{filter:drop-shadow(0 2px 4px #0b51bd1f)}
+@media(hover:hover) and (pointer:fine){.milestones button:hover{transform:translateY(-3px);box-shadow:0 20px 44px #176ef32b,0 6px 14px #176ef30c,inset 0 1px 0 #ffffffb3,inset 0 -1px 0 #ffffff33}}
+.milestones button:active{transform:translateY(-1px) scale(.995)}
 .board{grid-template-columns:21% 1fr;gap:5%;align-items:center;margin:55px auto 16px;max-width:1260px}
 .clock{aspect-ratio:1;position:relative;background:white;border-radius:50%;box-shadow:0 13px 0 #c6dfff,0 25px 36px #1468c621;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.1}
 .clock:before{position:absolute;content:'';width:23%;height:12%;border-radius:7px;top:-11%;background:#102650}
@@ -727,10 +731,13 @@ h1{font-size:clamp(35px,10.85vw,66px)}
 
 
 
-.frames button{transition:transform .28s,box-shadow .3s,border-color .2s}
-.frames button[aria-pressed=true]{transform:none;box-shadow:0 6px 0 #b1d3ff,0 12px 25px #0f66ea20}
-.frames strong,.frames .symbol{transition:.28s}
-.frames button[aria-pressed=true] .symbol{color:var(--blue);scale:1.1}
+.frames button{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s ease,border-color .45s ease}
+.frames button[aria-pressed=true]{transform:none;border-color:#79aff5;box-shadow:0 12px 28px #0f66ea1f,0 3px 9px #0f66ea0d,inset 0 1px 0 #ffffff80}
+.frames strong{transition:background-color .45s ease,color .35s ease}
+.frames button[aria-pressed=true] strong{background:#2677ee}
+.frames .symbol{transition:color .4s ease,scale .5s cubic-bezier(.22,1,.36,1)}
+.frames button[aria-pressed=true] .symbol{color:var(--blue);scale:1.04}
+@media(min-width:801px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.frames button:hover{transform:translateY(-2px)}}
 .convertScene{display:grid;grid-template-columns:45% 55%;align-items:center;max-width:1070px}
 .convertCopy{padding-left:6%}
 .convertCopy h2{font-size:clamp(60px,6.2vw,90px);line-height:.96;letter-spacing:-.065em}
