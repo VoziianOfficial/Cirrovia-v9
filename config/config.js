@@ -7,7 +7,7 @@ window.CONFIG = {
   "email": "hello@clowdy.example",
   "address": "",
   "footer": "Independent digital marketing studio",
-  "disclaimer": "We are an independent agency and are not affiliated with or endorsed by Google or Meta. All trademarks belong to their respective owners. Campaign examples are illustrative. Results vary.",
+  "disclaimer": "We are an independent agency and are not affiliated with or endorsed by Google or Meta. All trademarks belong to their respective owners. Campaign examples and planning tools are illustrative, not promises of results. No specific ad placement, approval, sales, revenue or return is guaranteed. Agency fees and advertising spend are separate.",
   "collaboration": {
     "title": "Advertise & Collaborate",
     "text": "We are always open to new opportunities, high-impact collaborations, and tailored business partnerships. Whether you want to advertise your brand to our audience, launch a joint project, or book our professional services, we are ready to bring your ideas to life. Every business is unique, and we don't believe in one-size-fits-all solutions. Please reach out to us using the contact form below, tell us a bit about your goals, and our team will get back to you with an exclusive, custom-tailored proposal designed strictly for your budget and objectives. Let’s build something great together."
